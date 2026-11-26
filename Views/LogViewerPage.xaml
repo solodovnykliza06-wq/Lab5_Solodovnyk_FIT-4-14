@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Lab5_Solodovnyk.Views.LogViewerPage"
+             Title="Журнал логів">
+
+    <Grid RowDefinitions="Auto,*" Padding="16" RowSpacing="8">
+
+        <VerticalStackLayout Grid.Row="0" Spacing="8">
+
+            <Label Text="{Binding LogDirectory}" FontSize="11" />
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                <VerticalStackLayout Grid.Column="0">
+                    <Label Text="Рівень повідомлення:" />
+                    <Picker ItemsSource="{Binding Levels}"
+                            SelectedIndex="{Binding SelectedLevelIndex, Mode=TwoWay}" />
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Grid.Column="1">
+                    <Label Text="Останніх записів:" />
+                    <Picker ItemsSource="{Binding Counts}"
+                            SelectedIndex="{Binding SelectedCountIndex, Mode=TwoWay}" />
+                </VerticalStackLayout>
+            </Grid>
+
+            <FlexLayout Wrap="Wrap">
+                <Button Text="Оновити" Command="{Binding RefreshCommand}" Margin="0,0,6,6" />
+                <Button Text="Тестові записи" Command="{Binding GenerateTestLogsCommand}" Margin="0,0,6,6" />
+                <Button Text="Виняток у Task" Command="{Binding SimulateTaskExceptionCommand}" Margin="0,0,6,6" />
+                <Button Text="Подія в Sentry" Command="{Binding SendSentryEventCommand}" Margin="0,0,6,6" />
+                <Button Text="Краш застосунку" Command="{Binding SimulateCrashCommand}" Margin="0,0,6,6" />
+                <Button Text="Копіювати" Command="{Binding CopyCommand}" Margin="0,0,6,6" />
+                <Button Text="Назад" Command="{Binding GoBackCommand}" Margin="0,0,6,6" />
+            </FlexLayout>
+
+            <Label Text="{Binding Summary}" FontAttributes="Bold" />
+        </VerticalStackLayout>
+
+        <CollectionView Grid.Row="1" ItemsSource="{Binding Entries}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Label Text="{Binding Raw}" FontSize="12" Padding="0,3">
+                        <Label.Triggers>
+                            <DataTrigger TargetType="Label" Binding="{Binding Level}" Value="ERR">
+                                <Setter Property="TextColor" Value="Red" />
+                            </DataTrigger>
+                            <DataTrigger TargetType="Label" Binding="{Binding Level}" Value="FTL">
+                                <Setter Property="TextColor" Value="Red" />
+                                <Setter Property="FontAttributes" Value="Bold" />
+                            </DataTrigger>
+                            <DataTrigger TargetType="Label" Binding="{Binding Level}" Value="WRN">
+                                <Setter Property="TextColor" Value="DarkOrange" />
+                            </DataTrigger>
+                            <DataTrigger TargetType="Label" Binding="{Binding Level}" Value="DBG">
+                                <Setter Property="TextColor" Value="Gray" />
+                            </DataTrigger>
+                        </Label.Triggers>
+                    </Label>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </Grid>
+</ContentPage>

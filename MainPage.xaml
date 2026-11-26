@@ -1,0 +1,66 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Lab5_Solodovnyk.MainPage"
+             Title="Особистий кабінет студента">
+
+    <Grid RowDefinitions="Auto,*" Padding="20">
+
+        <VerticalStackLayout Grid.Row="0" Spacing="10">
+
+            <Entry Text="{Binding FullName, Mode=TwoWay}" Placeholder="ПІБ студента" />
+            <Entry Text="{Binding Group, Mode=TwoWay}" Placeholder="Група" />
+            <Entry Text="{Binding StudentCardNumber, Mode=TwoWay}"
+                   Placeholder="№ студентського квитка (шифрується в БД)" />
+
+            <Label Text="{Binding AverageScore, StringFormat='Середній бал: {0:F1}'}" />
+            <Slider Minimum="0" Maximum="5"
+                    Value="{Binding AverageScore, Mode=TwoWay}" />
+
+            <Label Text="{Binding Greeting, Mode=OneWay}"
+                   FontSize="18" FontAttributes="Bold"
+                   TextColor="Gray">
+                <Label.Triggers>
+                    <DataTrigger TargetType="Label"
+                                 Binding="{Binding IsHighScore}" Value="True">
+                        <Setter Property="TextColor" Value="Green" />
+                    </DataTrigger>
+                </Label.Triggers>
+            </Label>
+
+            <Button Text="Додати студента"
+                    Command="{Binding AddStudentCommand}" />
+
+            <HorizontalStackLayout Spacing="10">
+                <Switch IsToggled="{Binding IsOfflineMode, Mode=TwoWay}" />
+                <Label Text="Режим офлайн (імітація)" VerticalOptions="Center" />
+            </HorizontalStackLayout>
+
+            <Label Text="{Binding SyncStatus}" FontAttributes="Bold" FontSize="13" />
+
+            <Button Text="Налаштування"
+                    Command="{Binding OpenSettingsCommand}" />
+
+            <Label Text="Список студентів (натисніть на студента, щоб відкрити деталі):"
+                   FontAttributes="Bold" Margin="0,10,0,0" />
+        </VerticalStackLayout>
+
+        <CollectionView Grid.Row="1"
+                        ItemsSource="{Binding Students}"
+                        SelectionMode="Single"
+                        SelectedItem="{Binding SelectedStudent, Mode=TwoWay}"
+                        SelectionChangedCommand="{Binding OpenDetailsCommand}"
+                        SelectionChangedCommandParameter="{Binding SelectedItem, Source={RelativeSource Self}}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <VerticalStackLayout Padding="0,5">
+                        <Label Text="{Binding FullName}" FontAttributes="Bold" />
+                        <Label Text="{Binding Group, StringFormat='Група: {0}'}" />
+                        <Label Text="{Binding AverageScore, StringFormat='Середній бал: {0:F1}'}" />
+                    </VerticalStackLayout>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </Grid>
+</ContentPage>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Lab5_Solodovnyk.Views.SettingsPage"
+             Title="Налаштування">
+
+    <Grid RowDefinitions="Auto,*" Padding="20" RowSpacing="12">
+
+        <VerticalStackLayout Grid.Row="0" Spacing="10">
+            <Label Text="Тема оформлення:" FontAttributes="Bold" />
+            <Picker ItemsSource="{Binding Themes}"
+                    SelectedIndex="{Binding ThemeIndex, Mode=TwoWay}" />
+
+            <Label Text="{Binding SessionInfo}" />
+            <Label Text="{Binding DatabasePath}" FontSize="11" />
+
+            <Button Text="Журнал логів (Serilog)"
+                    Command="{Binding OpenLogsCommand}" />
+
+            <Button Text="Показати вміст БД (як дані зберігаються)"
+                    Command="{Binding ShowStoredRowsCommand}" />
+
+            <VerticalStackLayout BindableLayout.ItemsSource="{Binding StoredRows}" Spacing="4">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate>
+                        <Label Text="{Binding .}" FontSize="12" />
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+
+            <Button Text="Назад" Command="{Binding GoBackCommand}" />
+
+            <Label Text="Журнал подій:" FontAttributes="Bold" Margin="0,10,0,0" />
+        </VerticalStackLayout>
+
+        <CollectionView Grid.Row="1" ItemsSource="{Binding EventLog}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Label Text="{Binding .}" FontSize="13" Padding="0,2" />
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </Grid>
+</ContentPage>
